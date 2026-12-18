@@ -2,7 +2,7 @@
 
 **Team:** Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic  
 **Submission:** PetFinder.my · AI Fur Good 2027  
-**Links:** [Live demo](LIVE_DEMO_URL) · [GitHub](GITHUB_URL) · [Public Kaggle notebook](NOTEBOOK_URL) · [Demo video](VIDEO_URL)
+**Links:** [Live demo](https://rescue-relay-ihgw.onrender.com) · [GitHub](https://github.com/tommysBreakthroughs/rescue-relay) · [Reproducible notebook](https://github.com/tommysBreakthroughs/rescue-relay/blob/main/notebooks/rescue_relay_analysis.ipynb) · [Demo video](https://youtu.be/g36cIdNeBow)
 
 ## Headline
 
