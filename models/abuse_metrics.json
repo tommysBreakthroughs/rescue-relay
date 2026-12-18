@@ -1,0 +1,17 @@
+{
+  "training_rows": 9600,
+  "holdout_rows": 2400,
+  "bot_share": 0.22,
+  "holdout_roc_auc": 0.8993,
+  "threshold": 0.8,
+  "precision_at_threshold": 1.0,
+  "recall_at_threshold": 0.7292,
+  "f1_at_threshold": 0.8434,
+  "threshold_for_95_pct_precision": 0.99,
+  "model": "logistic regression on timing + action features",
+  "validation": "iid synthetic event holdout; not tested against adversarial bots",
+  "caveat": "Client-supplied timing features are only a first pass. Production must use server-side rate limits, accounts, payment-risk signals and sponsor caps.",
+  "trained_at": "2026-12-18T21:26:26.280034+00:00",
+  "python": "3.14.3",
+  "scikit_learn": "1.10.0"
+}

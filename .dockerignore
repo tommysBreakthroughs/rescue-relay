@@ -1,0 +1,15 @@
+.venv
+.venv-sys
+__pycache__
+*.pyc
+.git
+.gitignore
+data/raw
+data/app.db
+var
+dist
+tests
+notebooks
+docs
+*.zip
+.DS_Store

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rescue Relay — turn small daily actions into real shelter funding.">
+  <title>Rescue Relay — small actions, real shelter funding</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/config.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Rescue Relay home">
+      <span class="brand-mark" aria-hidden="true">🐾</span>
+      <span>Rescue<span class="brand-light">Relay</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#explore">Explore relays</a>
+      <a href="#create">Start a relay</a>
+      <a href="#how">How it works</a>
+      <a href="#impact">Impact</a>
+    </nav>
+    <div class="top-actions">
+      <span class="demo-pill">Demo · simulated payments</span>
+      <button class="ghost-btn" id="resetDemo" type="button" title="Restore the demo data">Reset demo</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Built for PetFinder.my · AI Fur Good 2027</p>
+        <h1 id="hero-title">Small actions.<br><em>Real</em> shelter funding.</h1>
+        <p class="hero-lede">Rescue Relay turns a pet's everyday story into a shareable fundraiser. One tap unlocks a sponsor match, a small gift covers a vaccine, and a CPU-only model makes every ask smarter — without a single paid AI API call.</p>
+        <div class="hero-cta">
+          <a class="primary-btn" href="#explore">Meet the relays <span aria-hidden="true">→</span></a>
+          <a class="secondary-btn" href="#create">Start a relay</a>
+        </div>
+        <ul class="trust-row" aria-label="Product facts">
+          <li><strong>0</strong> paid AI APIs</li>
+          <li><strong>3</strong> lightweight models</li>
+          <li><strong>100%</strong> simulated checkout</li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="Live demo impact">
+        <div class="hero-card-top">
+          <span class="live-dot"></span>
+          <span>Live demo ledger</span>
+          <span class="hero-card-tag">CPU-only</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Raised for demo rescues</span>
+          <strong id="heroTotal">$0</strong>
+        </div>
+        <div class="hero-mini-grid">
+          <div>
+            <span>Donor gifts</span>
+            <strong id="heroDonations">$0</strong>
+          </div>
+          <div>
+            <span>Sponsor matches</span>
+            <strong id="heroSponsor">$0</strong>
+          </div>
+          <div>
+            <span>Verified actions</span>
+            <strong id="heroActions">0</strong>
+          </div>
+          <div>
+            <span>Blocked as abuse</span>
+            <strong id="heroBlocked">0</strong>
+          </div>
+        </div>
+        <div class="hero-card-note">
+          <span class="spark" aria-hidden="true">✦</span>
+          Model outputs appear on every pet card. No real charges, ever.
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-wrap" id="explore" aria-labelledby="explore-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The relay queue</p>
+          <h2 id="explore-title">Pets who could use a louder signal.</h2>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter pets">
+          <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="dog" type="button">Dogs</button>
+          <button class="filter-btn" data-filter="cat" type="button">Cats</button>
+        </div>
+      </div>
+      <p class="section-note">Ranked by <strong>relay priority</strong>, a blend of the adoption-appeal model (historical PetFinder profiles) and simple urgency cues. Lower adoption appeal means a pet may need more help being seen.</p>
+      <div class="pet-grid" id="petGrid" aria-live="polite"></div>
+      <p class="empty-state" id="petEmpty" hidden>No relays match this filter yet.</p>
+    </section>
+
+    <section class="section-wrap create-wrap" id="create" aria-labelledby="create-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">For rescuers &amp; shelters</p>
+          <h2 id="create-title">Turn a pet's profile into a relay in seconds.</h2>
+        </div>
+      </div>
+      <p class="section-note">The form feeds a real model trained on 14,993 historical PetFinder.my adoption profiles. Every field is optional except a name and a short story — defaults fill the rest.</p>
+      <div class="create-grid">
+        <form class="form-card" id="relayForm" autocomplete="off">
+          <div class="form-card-head">
+            <h3>New relay</h3>
+            <button class="text-btn" id="fillSample" type="button">Try a sample pet</button>
+          </div>
+          <div class="field-grid">
+            <label class="field field-wide">Pet's name
+              <input name="name" id="petName" maxlength="60" required placeholder="e.g. Biscuit">
+            </label>
+            <label class="field">Species
+              <select name="pet_type" id="petType">
+                <option value="dog">Dog</option>
+                <option value="cat">Cat</option>
+              </select>
+            </label>
+            <label class="field">Age (months)
+              <input name="age_months" id="petAge" type="number" min="0" max="360" value="24">
+            </label>
+            <label class="field">Breed
+              <select name="breed_id" id="petBreed"></select>
+            </label>
+            <label class="field">Gender
+              <select name="gender" id="petGender">
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="mixed">Mixed / unknown</option>
+              </select>
+            </label>
+            <label class="field">Health
+              <select name="health" id="petHealth">
+                <option value="healthy">Healthy</option>
+                <option value="minor">Minor injury / condition</option>
+                <option value="unhealthy">Needs ongoing care</option>
+              </select>
+            </label>
+            <label class="field">Vaccinated
+              <select name="vaccinated" id="petVaccinated">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+                <option value="not_sure">Not sure</option>
+              </select>
+            </label>
+            <label class="field field-wide">A short story for donors
+              <textarea name="description" id="petDescription" rows="3" maxlength="2000" placeholder="What makes this pet special? What does the rescue need help with?"></textarea>
+            </label>
+          </div>
+          <details class="more-fields">
+            <summary>More profile details <span>(optional)</span></summary>
+            <div class="field-grid">
+              <label class="field">Dewormed
+                <select name="dewormed" id="petDewormed">
+                  <option value="yes">Yes</option><option value="no">No</option><option value="not_sure">Not sure</option>
+                </select>
+              </label>
+              <label class="field">Sterilized
+                <select name="sterilized" id="petSterilized">
+                  <option value="yes">Yes</option><option value="no">No</option><option value="not_sure">Not sure</option>
+                </select>
+              </label>
+              <label class="field">Adoption fee (USD)
+                <input name="fee" id="petFee" type="number" min="0" max="2000" step="1" value="0">
+              </label>
+              <label class="field">Photos
+                <input name="photos" id="petPhotos" type="number" min="0" max="50" value="3">
+              </label>
+              <label class="field">Videos
+                <input name="videos" id="petVideos" type="number" min="0" max="10" value="0">
+              </label>
+              <label class="field">Litter size
+                <input name="quantity" id="petQuantity" type="number" min="1" max="30" value="1">
+              </label>
+              <label class="field">Size
+                <select name="maturity_size" id="petSize">
+                  <option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option>
+                </select>
+              </label>
+              <label class="field">Fur
+                <select name="fur_length" id="petFur">
+                  <option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option>
+                </select>
+              </label>
+              <label class="field">Rescue location
+                <select name="state_id" id="petState"></select>
+              </label>
+            </div>
+          </details>
+          <div class="fundraising-fields">
+            <div class="field-grid">
+              <label class="field">Fundraising goal (USD)
+                <input name="goal_usd" id="relayGoal" type="number" min="25" max="10000" step="5" value="350">
+              </label>
+              <label class="field">What will the money cover?
+                <select name="purpose" id="relayPurpose">
+                  <option value="urgent vet care">Urgent vet care</option>
+                  <option value="vaccines and spay/neuter">Vaccines &amp; spay/neuter</option>
+                  <option value="food and bedding">Food and bedding</option>
+                  <option value="safe shelter">Safe shelter</option>
+                  <option value="dental care">Dental care</option>
+                  <option value="medication and check-ups">Medication &amp; check-ups</option>
+                </select>
+              </label>
+              <label class="field field-wide">Rescue group (shown on the relay)
+                <input name="organization" id="petOrganization" maxlength="120" placeholder="e.g. Harbour Tails">
+              </label>
+            </div>
+          </div>
+          <button class="primary-btn form-submit" type="submit">Score this pet &amp; create relay <span aria-hidden="true">→</span></button>
+          <p class="fineprint">No real payment is taken. Your inputs are only used for this local scoring request.</p>
+        </form>
+
+        <aside class="form-result" id="createResult" aria-live="polite">
+          <div class="result-placeholder">
+            <div class="result-orbit" aria-hidden="true">🐕</div>
+            <h3>Your model preview lives here.</h3>
+            <p>Appeal score, priority reasons and the donor story are generated as soon as you submit a profile.</p>
+            <ul class="placeholder-list">
+              <li><span>1</span> Profile goes through the adoption-appeal model</li>
+              <li><span>2</span> A relay page and goal are created</li>
+              <li><span>3</span> The ask optimiser personalises the donation modal</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">How the relay works</p>
+          <h2 id="how-title">Three small loops, one transparent engine.</h2>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card how-card-teal">
+          <span class="how-num">01</span>
+          <div class="how-icon" aria-hidden="true">🧠</div>
+          <h3>Score the pets</h3>
+          <p>A TF-IDF + logistic model predicts whether a pet will be adopted within 30 days. Listings with lower appeal rise to the top of the relay queue so they get extra reach.</p>
+          <span class="how-meta">Real historical data · 5-fold AUC 0.71</span>
+        </article>
+        <article class="how-card how-card-coral">
+          <span class="how-num">02</span>
+          <div class="how-icon" aria-hidden="true">💌</div>
+          <h3>Personalise the ask</h3>
+          <p>Donors see a small set of suggested amounts and a clear impact. The ask optimiser uses context — returning supporter, pet appeal, sponsor match — to pick the amount with the best expected value.</p>
+          <span class="how-meta">Simulated donor log · 98% of oracle value</span>
+        </article>
+        <article class="how-card how-card-amber">
+          <span class="how-num">03</span>
+          <div class="how-icon" aria-hidden="true">🛡️</div>
+          <h3>Protect every match</h3>
+          <p>Each verified share can unlock a $0.25 sponsor match. A lightweight abuse filter plus daily caps keeps the sponsor pool from being drained by bots — and the ledger shows what was blocked.</p>
+          <span class="how-meta">Server caps + synthetic-tested filter</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap impact-wrap" id="impact" aria-labelledby="impact-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Impact &amp; unit economics</p>
+          <h2 id="impact-title">A real ledger, a tiny bill.</h2>
+        </div>
+        <span class="demo-pill demo-pill-light">All demo data</span>
+      </div>
+      <div class="impact-grid">
+        <article class="impact-card impact-card-big">
+          <p class="impact-label">Total raised in the demo</p>
+          <strong class="impact-number" id="impactTotal">$0</strong>
+          <div class="impact-split">
+            <div><span>Donor gifts</span><strong id="impactDonations">$0</strong></div>
+            <div><span>Sponsor matches</span><strong id="impactSponsor">$0</strong></div>
+          </div>
+          <div class="sponsor-meter">
+            <div class="sponsor-meter-head">
+              <span>Sponsor pool remaining</span>
+              <strong id="sponsorRemaining">$0</strong>
+            </div>
+            <div class="meter-track"><span id="sponsorMeterFill"></span></div>
+            <p class="meter-note"><span id="sponsorName">Demo sponsor</span> · $0.25 per approved action</p>
+          </div>
+        </article>
+        <article class="impact-card">
+          <p class="impact-label">Community signals</p>
+          <div class="mini-stat-list">
+            <div><span>Verified actions</span><strong id="impactActions">0</strong></div>
+            <div><span>Donor gifts</span><strong id="impactDonorCount">0</strong></div>
+            <div><span>Abuse attempts blocked</span><strong id="impactBlocked">0</strong></div>
+            <div><span>Active relays</span><strong id="impactCampaigns">0</strong></div>
+          </div>
+        </article>
+        <article class="impact-card">
+          <p class="impact-label">Model card</p>
+          <div class="metric-list">
+            <div><span>Adoption appeal AUC</span><strong id="metricAuc">0.71</strong></div>
+            <div><span>Ask policy vs fixed $25</span><strong id="metricUplift">+69%</strong></div>
+            <div><span>Ask policy vs best fixed</span><strong id="metricBestFixed">+15%</strong></div>
+            <div><span>Abuse filter precision</span><strong id="metricPrecision">1.00</strong></div>
+          </div>
+          <p class="fineprint">Adoption model: real PetFinder.my adoption profiles. Ask &amp; abuse models: documented synthetic logs. See the notebook before treating any number as a forecast.</p>
+        </article>
+        <article class="impact-card">
+          <p class="impact-label">Illustrative monthly costs</p>
+          <div class="metric-list">
+            <div><span>Hosting</span><strong id="costHosting">$0</strong></div>
+            <div><span>Paid AI APIs</span><strong id="costApi">$0</strong></div>
+            <div><span>CPU inference / 1k sessions</span><strong id="costInference">$0.01</strong></div>
+            <div><span>Model / 1k sessions (simulated)</span><strong id="costRevenue">$0</strong></div>
+          </div>
+          <p class="fineprint">One small CPU instance handles the demo. The models are linear and under 10 MB; no external API keys are required.</p>
+        </article>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-head">
+          <div>
+            <p class="kicker">Transparent ledger</p>
+            <h3>Every gift and every match, in one place.</h3>
+          </div>
+          <span class="ledger-tag">Simulated payments</span>
+        </div>
+        <div class="table-scroll">
+          <table class="ledger-table">
+            <thead>
+              <tr><th>When</th><th>Type</th><th>Relay</th><th>From</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="payment-note">How money would flow in production: donor or sponsor → payment processor → verified rescue partner, with the ledger as the source of truth. This demo tracks every entry but never charges a card.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">🐾</span>
+      <div>
+        <strong>Rescue Relay</strong>
+        <p>An independent demo built for the PetFinder.my · AI Fur Good challenge. Not affiliated with PetFinder.my. No live scraping, no real payments.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a id="linkGithub" href="#" rel="noopener">GitHub</a>
+      <a id="linkNotebook" href="#" rel="noopener">Kaggle notebook</a>
+      <a id="linkVideo" href="#" rel="noopener">Demo video</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close donation dialog">×</button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

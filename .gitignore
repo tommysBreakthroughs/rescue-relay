@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/app.db
+var/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+SUBMISSION_PACKAGE.zip
+*.mp4
+*.webm

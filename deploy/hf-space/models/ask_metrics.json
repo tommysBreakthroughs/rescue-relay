@@ -1,0 +1,36 @@
+{
+  "training_rows": 48000,
+  "holdout_rows": 12000,
+  "donation_rate_in_logs": 0.0702,
+  "holdout_roc_auc": 0.7238,
+  "holdout_brier": 0.0625,
+  "model": "one-hot context + standardised ask-interaction logistic regression",
+  "validation": "randomised-ask log; stratified 80/20 holdout; iid synthetic sessions",
+  "policy_eval_sessions": 10000,
+  "policy_eval_note": "Expected revenue per session under the simulator's true probabilities; synthetic, iid, not causal.",
+  "fixed_ask_revenue_per_session": {
+    "5": 0.5098,
+    "10": 0.9374,
+    "25": 1.8359,
+    "50": 2.5231,
+    "100": 2.7034
+  },
+  "random_ask_revenue_per_session": 1.7019,
+  "oracle_revenue_per_session": 3.1183,
+  "learned_policy_revenue_per_session": 3.1108,
+  "learned_policy_donation_rate": 0.0457,
+  "uplift_vs_fixed_25_pct": 69.44,
+  "uplift_vs_best_fixed_pct": 15.07,
+  "oracle_gap_closed_pct": 98.18,
+  "chosen_ask_counts": {
+    "5": 0,
+    "10": 0,
+    "25": 2311,
+    "50": 4941,
+    "100": 2748
+  },
+  "trained_at": "2026-12-18T21:26:26.280024+00:00",
+  "python": "3.14.3",
+  "scikit_learn": "1.10.0",
+  "caveat": "Synthetic donor logs; see the notebook for the DGP and all limitations."
+}

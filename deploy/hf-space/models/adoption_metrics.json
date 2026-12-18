@@ -1,0 +1,24 @@
+{
+  "target": "AdoptionSpeed <= 2 (adopted within 30 days)",
+  "rows": 14993,
+  "positive_rate": 0.5027,
+  "validation": "5-fold stratified cross-validation",
+  "roc_auc": 0.7083,
+  "average_precision": 0.6878,
+  "brier": 0.2174,
+  "accuracy_at_0.5": 0.6536,
+  "balanced_accuracy_at_0.5": 0.6535,
+  "precision_at_0.5": 0.6501,
+  "recall_at_0.5": 0.6736,
+  "model": "TF-IDF + one-hot + logistic regression (alpha=1.0)",
+  "feature_groups": "pet attributes, breed/state, description text, photo/video counts",
+  "n_features": 30216,
+  "limitations": [
+    "Historical 2019-2020 PetFinder.my listings; no images are used.",
+    "Adoption speed is not donation behaviour; it is a triage signal only.",
+    "New breed labels or listing practices can shift the feature distribution."
+  ],
+  "trained_at": "2026-12-18T21:18:11.606176+00:00",
+  "python": "3.14.3",
+  "scikit_learn": "1.10.0"
+}
